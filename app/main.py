@@ -80,7 +80,8 @@ def main():
             args_dict = json.loads(tc.function.arguments)
             if tc.function.name == "Read":
                 with open(args_dict["file_path"]) as f:
-                    print(f.read())
+                    result = f.read()
+                    print(result)
                     messages.append(
                         {
                             "role": "tool",
