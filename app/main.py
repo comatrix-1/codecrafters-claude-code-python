@@ -55,9 +55,6 @@ def main():
             "content": response_message.content,
         }
         
-        if response.content:
-            print(response.content)
-        
         if hasattr(response_message, "tool_calls") and response_message.tool_calls:
             message_dict["tool_calls"] = [
                 {
@@ -81,7 +78,6 @@ def main():
             if tc.function.name == "Read":
                 with open(args_dict["file_path"]) as f:
                     result = f.read()
-                    print(result)
                     messages.append(
                         {
                             "role": "tool",
