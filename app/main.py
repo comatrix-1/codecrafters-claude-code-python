@@ -1,4 +1,4 @@
-from .utils import get_tools, read_file, write_file
+from .utils import get_tools, get_tool_call_function
 
 import argparse
 import os
@@ -60,7 +60,7 @@ def main():
             break
     
         for tool_call in response.tool_calls:
-            tool = read_file if tool_call.function.name == "Read" else write_file
+            tool = get_tool_call_function(tool_call.function.name)
             tool_args = tool_call.function.arguments
             args = json.loads(tool_args)
             result = tool(**args)
