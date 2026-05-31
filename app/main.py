@@ -55,6 +55,9 @@ def main():
             "content": response_message.content,
         }
         
+        if response.content:
+            print(response.content)
+        
         if hasattr(response_message, "tool_calls") and response_message.tool_calls:
             message_dict["tool_calls"] = [
                 {
@@ -78,9 +81,14 @@ def main():
             if tc.function.name == "Read":
                 with open(args_dict["file_path"]) as f:
                     print(f.read())
-                
-        if response.content:
-            print(response.content)
+                    messages.append(
+                        {
+                            "role": "tool",
+                            "tool_call_id": tc.id,
+                            "content": result,
+                        }
+                    )
+            
 
         # You can use print statements as follows for debugging, they'll be visible when running tests.
         print("Logs from your program will appear here!", file=sys.stderr)
